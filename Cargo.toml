@@ -1,0 +1,37 @@
+[package]
+name = "deleter"
+version = "1.0.0"
+edition = "2021"
+description = "Fast file and folder deletion for Windows"
+authors = ["Vladislav Romanovski"]
+license = "MIT"
+repository = "https://github.com/Holstyone/Deleter"
+
+[dependencies]
+anyhow = "1"
+chrono = "0.4"
+crossbeam-channel = "0.5"
+eframe = { version = "0.33", default-features = false, features = ["accesskit", "default_fonts", "glow"] }
+egui_extras = "0.33"
+humansize = "2"
+# Декодирование картинок для миниатюр
+image = { version = "0.25", default-features = false, features = ["png", "jpeg", "gif", "bmp", "webp", "ico"] }
+rayon = "1"
+rfd = "0.15"
+# Хранение настроек в config.json
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+windows-sys = { version = "0.61", features = [
+    "Win32_Foundation",
+    "Win32_Globalization",
+    "Win32_Storage_FileSystem",
+    "Win32_System_Com",
+    "Win32_UI_Shell",
+] }
+
+[profile.release]
+opt-level = 3
+lto = true
+codegen-units = 1
+panic = "abort"
+strip = true
